@@ -4,7 +4,7 @@
 // un cliente (J.R.), la de Córdoba Soluciona, la de PresupuesYa (nuestro programa), el panel de pedidos, el chat o la calculadora.
 // Sustituye a «La mesa» (tira de pizarra con un objeto dibujado), que no era de la paleta de la marca\n// y se veía de juguete al lado de la tienda 3D de la portada.
 //   · 'aro'     → solo el aro grande, sin móvil (17-nov-2026: ya no lo usa ninguna ruta; «se ve mucho el logo»)
-//   · 'ninguno' → sin aro: solo el texto (legales, recursos, guías, herramientas y 404)
+//   · 'ninguno' → sin aro: solo el texto (legales, guías y 404)
 // Una ruta que no esté en la tabla rompe la construcción (y `astro dev`): nada de cabeceras por defecto sin querer.
 
 export type ClaveObjeto = 'maps' | 'web' | 'cordoba' | 'presupuesya' | 'panel' | 'chat' | 'calc' | 'aro' | 'ninguno';
@@ -14,8 +14,8 @@ export const OBJETO_POR_RUTA: Record<string, ClaveObjeto> = {
   '/webs/': 'cordoba',             // la web de Córdoba Soluciona, web nuestra (pedido del fundador, 16-nov)
   '/soluciones/': 'presupuesya',   // la web de PresupuesYa, nuestro programa de presupuestos (pedido del fundador, 16-nov)
   '/contacto/': 'chat',
-  '/herramientas/': 'ninguno',         // los móviles van junto a cada grupo (calc y maps)
-  '/recursos/': 'ninguno',
+  '/herramientas/': 'panel',          // 2-dic-2026 (revisión de Pelayo): la cabecera sin dibujo se veía vacía; abajo van calc y maps
+  '/recursos/': 'chat',               // 2-dic-2026: ídem; «lo que explicamos en las primeras conversaciones»
   '/herramientas/calcular-iva-irpf-factura/': 'calc',
   '/herramientas/calcular-margen-y-precio/': 'calc',
   '/herramientas/plantilla-presupuesto-obra/': 'panel',

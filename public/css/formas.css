@@ -85,7 +85,7 @@
 @media (max-width:1020px){.anatomia{grid-template-columns:minmax(0,1fr)}.anat-ventana{position:relative;top:auto}}
 
 /* ─── ¿Y si vendes productos? (/webs/): el texto y el móvil con la tienda real (el .tel de cabecera-pagina.css) ─── */
-.tienda{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.tienda{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
 .tienda .lista-ok li{position:relative;padding-left:1.5rem}
 .tienda .lista-ok li::before{content:"—";position:absolute;left:0;color:var(--verde);font-weight:700}
 .tienda-pie{margin-top:1.6rem;max-width:46ch;color:#AEB9C7}
@@ -95,13 +95,13 @@
 @media (max-width:860px){.tienda{grid-template-columns:minmax(0,1fr)}}
 
 /* ─── /herramientas/: un bloque por grupo, el móvil dentro del aro a un lado y la lista al otro (en .hz-inv, al revés) ─── */
-.hz-bloque-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+/* 2-dic-2026 (Pelayo): título y componente alineados arriba, no centrados */
+.hz-bloque-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
 .hz-tel{display:grid;place-items:center}
 .hz-tel .tel{width:min(16.5rem,70vw)}
 .hz-inv .hz-tel{order:2}
 .hz-bloque .empieza{margin-top:clamp(1.4rem,3vw,2rem)}
 @media (min-width:768px){.hz-bloque .empieza a{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) auto}}
 .hz-inv .hz-bloque-in{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
-.hz-guias .wrap>a{max-width:44rem}
 /* en móvil y tableta, una sola columna también en el bloque invertido (su regla de dos columnas pesa más: 17-nov, se solapaba) */
 @media (max-width:1020px){.hz-bloque-in,.hz-inv .hz-bloque-in{grid-template-columns:minmax(0,1fr)}.hz-inv .hz-tel{order:0}.hz-tel .tel{width:min(14rem,62vw)}}

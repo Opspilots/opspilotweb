@@ -1,6 +1,6 @@
 ---
-// Problemas con su réplica de pantalla («Hoy» y la misma con un sistema). Hay cuatro y `ids` elige cuáles se enseñan, siempre
-// en el mismo orden: la portada lleva dos y la página de Google Maps, uno. Con JS la sección es interactiva y se ve igual que antes (lista a la izquierda y ventana a la derecha; en móvil,
+// Problemas con su réplica de pantalla («Hoy» y la misma con un sistema). Hay seis (tres de Google y tres de papeles) y `ids` elige cuáles se enseñan, siempre
+// en el mismo orden: la página de Google Maps lleva los tres de Google. Con JS la sección es interactiva y se ve igual que antes (lista a la izquierda y ventana a la derecha; en móvil,
 // pestañas fijas y un problema cada vez). Si hay movimiento permitido y alto suficiente, además se queda fija (position:sticky) sobre
 // una pista alta y el scroll nativo va cambiando el activo, uno tras otro. Si no cabe, o con «reducir movimiento», se ve un problema cada
 // vez y se cambia con un toque. Solo sin JS, o si el script falla o se cuelga, se apilan todos, completos.
@@ -11,7 +11,8 @@
 // #p-excel y #p-pestanas llevan a su apartado. Con un solo problema no hay pestañas: el scroll pasa de «Hoy» a la solución.
 import { version } from '../lib/version';
 
-type IdProblema = 'google' | 'sitios' | 'excel' | 'pestanas';
+// 2-dic-2026 (Pelayo): la página de Google Maps se quedaba con un solo problema; se añaden dos más de Google (reseñas y ficha vieja)
+type IdProblema = 'google' | 'resenas' | 'ficha' | 'sitios' | 'excel' | 'pestanas';
 interface Props {
   ids?: IdProblema[];
   /** se queda fija y cambia con el scroll (17-nov-2026: no por defecto; a Pelayo el efecto le pareció raro) */
@@ -19,11 +20,11 @@ interface Props {
   titulo?: string;
 }
 const { ids = ['google', 'sitios', 'excel', 'pestanas'], fijar = false, titulo = 'Cuatro cosas que vemos cada semana en negocios de aquí' } = Astro.props;
-const ORDEN: IdProblema[] = ['google', 'sitios', 'excel', 'pestanas'];
+const ORDEN: IdProblema[] = ['google', 'resenas', 'ficha', 'sitios', 'excel', 'pestanas'];
 const hay = (id: IdProblema) => ids.includes(id);
 const visibles = ORDEN.filter(hay);
 const primero = visibles[0];
-const CHIP: Record<IdProblema, string> = { google: 'No te encuentran', sitios: 'Cuatro sitios', excel: 'El Excel', pestanas: 'Cinco pestañas' };
+const CHIP: Record<IdProblema, string> = { google: 'No te encuentran', resenas: 'Eligen a otro', ficha: 'Ficha vieja', sitios: 'Cuatro sitios', excel: 'El Excel', pestanas: 'Cinco pestañas' };
 
 // nginx sirve .css y .js con «Cache-Control: public, immutable»: la versión va en la URL (ver DEPLOY.md).
 const CSS = `/css/problemas.css?v=${version('/css/problemas.css')}`;
@@ -79,6 +80,86 @@ const JS = `/js/problemas.js?v=${version('/js/problemas.js')}`;
               </div>
             </div>
             <figcaption class="nota"><b data-nota-t>Ejemplo · hoy</b><span data-nota-hoy>Tener web no basta: en el móvil, el mapa enseña tres negocios antes que ninguna web.</span><span data-nota-sis>Ficha completa, reseñas al día y una web que dice qué haces y dónde. Es lo que mira Google para decidir a quién enseña.</span></figcaption>
+          </figure>
+        </div>
+        )}
+
+        {/* ─── te encuentran, pero eligen a otro ─── */}
+        {hay('resenas') && (
+        <div class:list={['par', { activo: primero === 'resenas' }]} id="p-resenas" data-par>
+          <button class="problema" type="button" aria-controls="w-resenas">
+            <span class="problema-n" aria-hidden="true"></span>
+            <span class="problema-t">Sales en el mapa, pero llaman al de al lado</span>
+            <span class="problema-p">Apareces, pero con tres reseñas y sin fotos. El de al lado tiene muchas más, fotos de sus trabajos y se lleva la llamada.</span>
+          </button>
+          <figure class="ventana pv" id="w-resenas" data-pv>
+            <div class="v-barra pv-barra">
+              <span class="puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="pv-tit">Google Maps · móvil</span>
+              <span class="seg" role="group" aria-label="Cómo se ve"><button type="button" aria-pressed="true" data-cara="hoy">Hoy</button><button type="button" aria-pressed="false" data-cara="sis">Con OpsPilot</button></span>
+            </div>
+            <div class="pv-cara pv-hoy">
+              <div class="gm">
+                <p class="gm-busca"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>carpintería cerca de mí</p>
+                <ol class="gm-lista">
+                  <li><b>Otra carpintería</b><span>★ 4,8 (82 reseñas) · fotos de sus trabajos</span><em><span>Llamar</span><span>Cómo llegar</span></em></li>
+                  <li><b>Tu negocio</b><span>★ 3,7 (3 reseñas) · sin fotos</span></li>
+                  <li><b>Otra más</b><span>★ 4,5 (40 reseñas)</span></li>
+                </ol>
+                <p class="gm-tu-no"><svg class="ico" aria-hidden="true"><use href="#i-circle-alert"/></svg>Con tres reseñas y sin fotos, el cliente llama al de arriba.</p>
+              </div>
+            </div>
+            <div class="pv-cara pv-sis">
+              <div class="gm">
+                <p class="gm-busca"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>carpintería cerca de mí</p>
+                <ol class="gm-lista">
+                  <li class="gm-yo"><b>Tu negocio</b><span>★ 4,9 · reseñas recientes, todas con respuesta</span><em><span>Llamar</span><span>Cómo llegar</span><span>Web</span></em></li>
+                  <li><b>Otra carpintería</b><span>★ 4,8 (82 reseñas)</span></li>
+                  <li><b>Otra más</b><span>★ 4,5 (40 reseñas)</span></li>
+                </ol>
+              </div>
+            </div>
+            <figcaption class="nota"><b data-nota-t>Ejemplo · hoy</b><span data-nota-hoy>Entre dos que salen, el cliente llama al que tiene más reseñas y fotos de trabajos de verdad.</span><span data-nota-sis>Un enlace y un QR para pedir reseñas, cada una con su respuesta, y fotos de tus trabajos en la ficha.</span></figcaption>
+          </figure>
+        </div>
+        )}
+
+        {/* ─── la ficha dice otra cosa ─── */}
+        {hay('ficha') && (
+        <div class:list={['par', { activo: primero === 'ficha' }]} id="p-ficha" data-par>
+          <button class="problema" type="button" aria-controls="w-ficha">
+            <span class="problema-n" aria-hidden="true"></span>
+            <span class="problema-t">Tu ficha dice otra cosa</span>
+            <span class="problema-p">El horario de hace dos años, un teléfono que ya no usas o la categoría equivocada. El cliente llega, se encuentra cerrado y no vuelve.</span>
+          </button>
+          <figure class="ventana pv" id="w-ficha" data-pv>
+            <div class="v-barra pv-barra">
+              <span class="puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="pv-tit">Tu ficha de Google</span>
+              <span class="seg" role="group" aria-label="Cómo se ve"><button type="button" aria-pressed="true" data-cara="hoy">Hoy</button><button type="button" aria-pressed="false" data-cara="sis">Con OpsPilot</button></span>
+            </div>
+            <div class="pv-cara pv-hoy">
+              <div class="gm">
+                <ol class="gm-lista">
+                  <li><b>Tu negocio</b><span>Tienda de muebles · la categoría no es la tuya</span></li>
+                  <li><b>Horario</b><span>Cerrado los sábados · es el de hace dos años</span></li>
+                  <li><b>Teléfono</b><span>El fijo antiguo, que ya nadie coge</span></li>
+                  <li><b>Fotos</b><span>Dos, del rótulo</span></li>
+                </ol>
+                <p class="gm-tu-no"><svg class="ico" aria-hidden="true"><use href="#i-circle-alert"/></svg>Google enseña lo que pone la ficha, aunque ya no sea verdad.</p>
+              </div>
+            </div>
+            <div class="pv-cara pv-sis">
+              <div class="gm">
+                <ol class="gm-lista">
+                  <li class="gm-yo"><b>Tu negocio</b><span>Carpintería · y las secundarias que cubren el resto</span></li>
+                  <li><b>Horario</b><span>Al día, también festivos y vacaciones</span></li>
+                  <li><b>Teléfono y web</b><span>Los mismos que en tu web y en los directorios</span></li>
+                  <li><b>Servicios y fotos</b><span>Cada servicio con su descripción y fotos de tus trabajos</span></li>
+                </ol>
+              </div>
+            </div>
+            <figcaption class="nota"><b data-nota-t>Ejemplo · hoy</b><span data-nota-hoy>El cliente se fía de la ficha: si dice abierto y está cerrado, prueba con otro.</span><span data-nota-sis>La ficha revisada punto por punto y al día. Es lo que más pesa para salir y para que te elijan.</span></figcaption>
           </figure>
         </div>
         )}

@@ -39,7 +39,7 @@
       var t = $('[data-nota-t]', pv);
       pv.classList.toggle('sis', cara === 'sis');
       $$('.seg button', pv).forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.cara === cara ? 'true' : 'false'); });
-      t.textContent = cara === 'sis' ? (pv.id === 'w-google' ? 'Con OpsPilot' : 'Con un sistema') : 'Ejemplo · hoy';
+      t.textContent = cara === 'sis' ? (/^w-(google|resenas|ficha)$/.test(pv.id) ? 'Con OpsPilot' : 'Con un sistema') : 'Ejemplo · hoy';
     };
     pvs.forEach(function (pv, k) {
       $$('.seg button', pv).forEach(function (b) {
