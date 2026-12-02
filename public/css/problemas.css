@@ -28,6 +28,7 @@
 .pb:not(.pb-int) [data-nota-hoy]::before{content:"Hoy: "}
 .pb:not(.pb-int) [data-nota-sis]{display:block;margin-top:.4rem}
 .pb:not(.pb-int) [data-nota-sis]::before{content:"Con un sistema: "}
+.pb:not(.pb-int) :is(#w-google,#w-resenas,#w-ficha) [data-nota-sis]::before{content:"Con OpsPilot: "}
 .pb-int .pv:not(.sis) [data-nota-sis],.pb-int .pv.sis [data-nota-hoy]{display:none}
 .pb-int .problema:focus-visible,.pb-int .chips button:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
 

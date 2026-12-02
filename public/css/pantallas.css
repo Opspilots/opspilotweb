@@ -146,7 +146,8 @@
 .recorrido .lead{opacity:.85}
 .rc{background:var(--bg);color:var(--fg)}
 .rc-vivo .rc{background:transparent;color:inherit}
-.rc-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;min-height:min(100svh,56rem);padding-block:clamp(3rem,7vh,5rem)}
+/* 2-dic-2026 (Pelayo): el nombre del caso empieza a la altura de la ventana de la derecha (la fila sigue centrada en la pantalla) */
+.rc-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,4.5rem);align-items:start;align-content:center;min-height:min(100svh,56rem);padding-block:clamp(3rem,7vh,5rem)}
 @media (max-width:1020px){.rc-in{grid-template-columns:minmax(0,1fr);min-height:0}}
 .rc-texto{transition:opacity .6s var(--curva),transform .6s var(--curva)}
 /* sin atenuar los tramos inactivos: bajaba el contraste por debajo de AA */

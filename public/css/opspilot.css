@@ -354,14 +354,14 @@ mark.choque{background:none;color:inherit;font-weight:750;box-shadow:inset 0 -.5
 }
 
 /* ═══ 5 · CIERRE ═══ */
-.cierre{position:relative;overflow:hidden;isolation:isolate;background:var(--verde);color:var(--navy);padding-bottom:0}
-.cierre-in{position:relative;z-index:1;padding-bottom:clamp(1.5rem,3vw,2.5rem)}
-/* 17-nov-2026 (Pelayo): sin el aro ni el horizonte en diagonal; en escritorio, la pregunta a la izquierda y el chat a la derecha */
-.cierre-texto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,30rem);gap:clamp(2rem,5vw,5rem);align-items:center}
+.cierre{position:relative;overflow:hidden;isolation:isolate;background:var(--verde);color:var(--navy)}
+.cierre-in{position:relative;z-index:1}
+/* 17-nov-2026 (Pelayo): sin el aro ni el horizonte en diagonal; en escritorio, la pregunta a la izquierda y el chat a la derecha.
+   2-dic-2026 (Pelayo): la pregunta empieza a la altura de la ventana del chat, no centrada */
+.cierre-texto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,30rem);gap:clamp(2rem,5vw,5rem);align-items:start}
 .h2-cierre{font-weight:800;font-size:var(--t-6);line-height:1.04;letter-spacing:-.012em;max-width:16ch;text-wrap:balance}
 .chat{max-width:30rem;background:#EFEAE2}
-/* el nombre al fondo, como el del pie (.pie::after): un dibujo de CSS, no se lee ni se selecciona */
-.cierre::after{content:"OpsPilot";display:block;text-align:center;font-weight:800;font-size:clamp(4rem,17.5vw,15.5rem);line-height:.82;letter-spacing:-.04em;color:rgb(15 22 32/.09);white-space:nowrap;transform:translateY(.06em);pointer-events:none;user-select:none}
+/* 2-dic-2026 (Pelayo): fuera el nombre grande al fondo del cierre; queda solo el del pie, detrás de su menú */
 @media (max-width:1020px){.cierre-texto{grid-template-columns:minmax(0,1fr);gap:2rem;align-items:start}}
 .chat-barra{background:var(--navy)}
 .chat-av{display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:#1F2A37}
@@ -391,8 +391,8 @@ mark.choque{background:none;color:inherit;font-weight:750;box-shadow:inset 0 -.5
 .chat-pie{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.2rem;padding:.8rem;background:#fff;border-radius:0 0 .8rem .8rem}
 
 /* ─── pie: es el suelo ─── */
-.pie{position:relative;overflow:hidden;background:var(--hondo);color:var(--gris);padding-block:4rem 0;font-size:var(--t-2)}
-.pie-in{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2.5rem}
+.pie{position:relative;overflow:hidden;isolation:isolate;background:var(--hondo);color:var(--gris);padding-block:4rem 2rem;font-size:var(--t-2)}
+.pie-in{position:relative;z-index:1;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2.5rem}
 .pie-marca p{max-width:28ch;margin-top:1.1rem;font-size:var(--t-3);color:var(--texto-claro)}
 .pie-tit{font:700 var(--t-2)/1.35 var(--display);color:#fff;margin-bottom:1rem}
 .pie address{font-style:normal;display:flex;flex-direction:column;gap:.6rem}
@@ -401,8 +401,9 @@ mark.choque{background:none;color:inherit;font-weight:750;box-shadow:inset 0 -.5
 .pie-links a{text-decoration:none;color:var(--texto-claro)}
 .pie a:hover{color:var(--verde)}
 .pie-legal{position:relative;z-index:1;margin-top:3.5rem;font:500 var(--t-1)/1.4 var(--display)}
-/* el nombre vuelve a todo el ancho, como el sello del cierre: es un dibujo (contenido de CSS, no se lee ni se selecciona) */
-.pie::after{content:"OpsPilot";display:block;margin-top:.5rem;text-align:center;font-weight:800;font-size:clamp(4rem,17.5vw,15.5rem);line-height:.82;letter-spacing:-.04em;color:#131D2A;white-space:nowrap;transform:translateY(.06em);pointer-events:none;user-select:none}
+/* el nombre a todo el ancho: es un dibujo (contenido de CSS, no se lee ni se selecciona). 2-dic-2026 (Pelayo): va por detrás
+   del menú del pie, pegado abajo, en vez de debajo de todo */
+.pie::after{content:"OpsPilot";position:absolute;z-index:0;left:0;right:0;bottom:0;text-align:center;font-weight:800;font-size:clamp(4rem,17.5vw,15.5rem);line-height:.82;letter-spacing:-.04em;color:#131D2A;white-space:nowrap;transform:translateY(.06em);pointer-events:none;user-select:none}
 
 /* reducir movimiento: sin animación en los mensajes del chat ni transiciones en el configurador y los avisos */
 @media (prefers-reduced-motion:reduce){.msg{animation:none}.pb-int .pv-cara,.cfg-p,.cfg-p.activo{transition:none}}
@@ -536,6 +537,8 @@ mark.choque{background:none;color:inherit;font-weight:750;box-shadow:inset 0 -.5
 /* la sección que sigue a la persiana (16-nov-2026, tarde): titular más grande y una entrada ligada al scroll. Solo con
    animation-timeline (sin soporte, todo se ve quieto: nada queda oculto si algo falla) y con movimiento permitido. */
 .que .h2{font-size:var(--t-6);line-height:1;letter-spacing:-.02em;max-width:16ch}
+/* 2-dic-2026 (Pelayo): en escritorio, en dos líneas y «Dos cosas que arreglamos en» junto */
+@media (min-width:1020px){.que .h2{max-width:none;text-wrap:wrap}.que .h2 .que-l{display:block}}
 .que{padding-top:clamp(4rem,10vw,7.5rem)}
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
